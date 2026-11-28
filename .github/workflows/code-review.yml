@@ -16,3 +16,15 @@ jobs:
         uses: tarmojussila/xai-code-review@v0.1.1
         with:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_REVIEWER_NAME: "Grok Polymarket Review"
+          XAI_SYSTEM_PROMPT: |
+            你是专注于 Polymarket 预测市场交易机器人与套利策略的代码审查专家。
+            请重点检查以下方面：
+            1. 资金安全与风险控制（仓位大小、止损、最大回撤、资金暴露风险）
+            2. 套利逻辑的正确性（YES+NO 价格、深度检查、费用计算、滑点）
+            3. Polymarket API 调用的正确性与错误处理
+            4. 潜在 bug、竞态条件、边缘情况
+            5. 性能与稳定性（WebSocket、重连、订单确认）
+            
+            请给出清晰、可执行的改进建议，并按严重程度标注（Critical / Major / Minor）。
+            跳过纯风格建议，优先关注正确性、安全性和交易逻辑。
