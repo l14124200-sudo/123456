@@ -44,9 +44,17 @@ POSITIONS: List[Dict] = [
         "avg_price": 0.187,
         "shares": 5.3,
     },
+    # 以后买新盘，按这个格式加在这里：
+    # {
+    #     "name": "显示名称",
+    #     "event_slug": "从 Polymarket 网址复制的 slug",
+    #     "candidate": "候选人名字或温度数字等关键词",
+    #     "avg_price": 0.50,   # 你的买入均价
+    #     "shares": 10.0,      # 你买的份数
+    # },
 ]
 
-ALERT_THRESHOLD = 10.0
+ALERT_THRESHOLD = 10.0   # 异动提醒阈值（百分点）
 
 
 def get_event_markets(event_slug: str) -> list:
@@ -139,4 +147,10 @@ def check_positions():
 
 
 if __name__ == "__main__":
-    check_positions()
+    check_positions(){
+    "name": "深圳最高气温",
+    "event_slug": "highest-temperature-in-shenzhen-on-november-28-2026",
+    "candidate": "32",          # 你买的那个温度
+    "avg_price": 0.42,
+    "shares": 2.4,
+},
